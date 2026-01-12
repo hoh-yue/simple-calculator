@@ -1,25 +1,69 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { PropsWithChildren, useEffect, useRef } from 'react';
+import {
+  Animated,
+  Easing,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
+import FadeView from './components/fade-view';
 
 const Calculator = () => {
   return (
-    <View style={styles.container}>
+    <FadeView
+      type="fade-in"
+      style={styles.container}
+      easing={Easing.step0}
+      duration={500}
+    >
       <View style={styles.main}>
-        <Text style={styles.text}>Simple Calculator</Text>
+        <Text style={styles.text}>Calculator Screen</Text>
+        <View style={{ flex: 1, flexDirection: 'row' }}>
+          <Pressable
+            style={{
+              flex: 1,
+              maxHeight: '33%',
+              maxWidth: '33%',
+              position: 'relative',
+              backgroundColor: '#777',
+            }}
+          >
+            <Text style={styles.text}>1</Text>
+          </Pressable>
+          <Pressable
+            style={{
+              flex: 1,
+              maxHeight: '33%',
+              maxWidth: '33%',
+              position: 'relative',
+              backgroundColor: '#777',
+            }}
+          >
+            <Text style={styles.text}>1</Text>
+          </Pressable>
+          <Pressable
+            style={{
+              flex: 1,
+              maxHeight: '33%',
+              maxWidth: '33%',
+              position: 'relative',
+              backgroundColor: '#777',
+            }}
+          >
+            <Text style={styles.text}>1</Text>
+          </Pressable>
+        </View>
       </View>
-      <View style={styles.footer}>
-        <Text style={styles.bottomText}>by Jason Chan</Text>
-        <Text style={styles.bottomText}>
-          This is a research purpose project
-        </Text>
-      </View>
-    </View>
+    </FadeView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -31,16 +75,6 @@ const styles = StyleSheet.create({
   text: {
     color: '#ccc',
     fontSize: 20,
-    fontFamily: 'monospace',
-  },
-  footer: {
-    margin: 16,
-    alignItems: 'center',
-  },
-  bottomText: {
-    fontSize: 12,
-    opacity: 0.7,
-    color: '#222',
     fontFamily: 'monospace',
   },
 });
