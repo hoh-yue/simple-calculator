@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
-import { Easing, StyleSheet, Text, View } from 'react-native';
-import FadeView from './components/fade-view';
+import { StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from './App';
+
+import FadeView from '../components/fade-view';
+import { RootStackParamList } from '../route-stack';
 
 const SplashScreen = () => {
   const navigation =
@@ -12,20 +13,15 @@ const SplashScreen = () => {
   useEffect(() => {
     setTimeout(() => {
       navigation.navigate('Calculator');
-    }, 1500);
+    }, 1000);
   }, []);
 
   return (
-    <FadeView
-      type="fade-out"
-      style={styles.container}
-      duration={1500}
-    >
+    <FadeView type="fade-out" style={styles.container} duration={1500}>
       <View style={styles.main}>
         <Text style={styles.text}>Simple Calculator</Text>
       </View>
       <View style={styles.footer}>
-        <Text style={styles.bottomText}>by Jason Chan</Text>
         <Text style={styles.bottomText}>
           This is a research purpose project
         </Text>
